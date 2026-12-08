@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡易診断｜相続税の申告が必要かどうかの目安と、専門家に相談した方がよい場合の整理</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+         background:#f4f6f7; color:#1c2b33; line-height:1.75; }
+  main { max-width:720px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { font-size:1.35rem; line-height:1.5; color:#1a3a4a; }
+  h2 { font-size:1.05rem; color:#1a3a4a; margin:1.6em 0 .4em; }
+  .card { background:#fff; border:1px solid #d5dee2; border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .note { font-size:.92rem; }
+  fieldset { border:1px solid #d5dee2; border-radius:10px; background:#fff; margin:14px 0; padding:14px 18px; }
+  legend { font-weight:700; color:#1a3a4a; padding:0 6px; }
+  label { display:block; padding:7px 8px; border-radius:6px; cursor:pointer; }
+  label:hover { background:#eef3f5; }
+  input[type=radio] { margin-right:8px; transform:scale(1.15); }
+  button { display:block; width:100%; padding:14px; font-size:1.05rem; font-weight:700;
+           color:#fff; background:#1a3a4a; border:0; border-radius:10px; cursor:pointer; margin-top:18px; }
+  .result { display:none; }
+  .result.show { display:block; }
+  .expert { border-left:6px solid #b3541e; }
+  .debt { border-left:6px solid #c9a227; }
+  .tax { border-left:6px solid #1a3a4a; }
+  .warn { color:#8a3b12; font-weight:700; }
+  footer { font-size:.88rem; color:#43565f; margin-top:28px; }
+  a { color:#14506e; }
+</style>
+</head>
+<body>
+<main>
+  <h1>簡易診断<br>相続税の申告が必要かどうかの目安と、専門家に相談した方がよい場合の整理</h1>
+
+  <div class="card note">
+    <p><strong>まず読んでください。</strong></p>
+    <p>この診断の結果は目安です。相続税の申告が必要かどうかを決めるものではありません。各家庭の事情によって、必要な手続きや判断は変わります。</p>
+    <p>入力された内容は保存されません。このページの中だけで計算し、外部へ送信することもありません。</p>
+    <p>専門家への相談が必要なケースを、この診断で「大丈夫」と判断することはできません。</p>
+  </div>
+
+  <form id="diag" novalidate>
+    <fieldset>
+      <legend>Q1. 財産を受け取る人の人数</legend>
+      <p class="note">配偶者・子ども・親・兄弟姉妹など、財産を受け取る人になる方の人数です。</p>
+      <label><input type="radio" name="q1" value="1">1人</label>
+      <label><input type="radio" name="q1" value="2">2人</label>
+      <label><input type="radio" name="q1" value="3">3人</label>
+      <label><input type="radio" name="q1" value="4">4人</label>
+      <label><input type="radio" name="q1" value="5">5人以上</label>
+      <label><input type="radio" name="q1" value="unknown">分からない</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Q2. 財産の合計のおおよその見当</legend>
+      <p class="note">預金・不動産・保険金などの合計の目安です。正確な金額でなくて構いません。不動産は、金額の出し方で変わります。</p>
+      <label><input type="radio" name="q2" value="lt3000">3,000万円未満</label>
+      <label><input type="radio" name="q2" value="3000to5000">3,000万〜5,000万円</label>
+      <label><input type="radio" name="q2" value="5000to10000">5,000万〜1億円</label>
+      <label><input type="radio" name="q2" value="gte10000">1億円以上</label>
+      <label><input type="radio" name="q2" value="unknown">分からない</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Q3. 家族の中で、財産の分け方について意見が合わない、または連絡が取れない人がいますか</legend>
+      <label><input type="radio" name="q3" value="yes">はい</label>
+      <label><input type="radio" name="q3" value="no">いいえ</label>
+      <label><input type="radio" name="q3" value="unknown">分からない</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Q4. 亡くなった方に借金や保証がある可能性がありますか</legend>
+      <label><input type="radio" name="q4" value="yes">はい（ある／ありそう）</label>
+      <label><input type="radio" name="q4" value="no">いいえ</label>
+      <label><input type="radio" name="q4" value="unknown">分からない</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Q5. 財産の中に、事業に使うもの・農地・貸している不動産・上場していない会社の株など、金額の出し方や手続きが複雑なものがありますか</legend>
+      <label><input type="radio" name="q5" value="yes">はい</label>
+      <label><input type="radio" name="q5" value="no">いいえ</label>
+      <label><input type="radio" name="q5" value="unknown">分からない</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Q6. 遺言はありますか。ある場合、内容について家族の中で認識の違いがありますか</legend>
+      <label><input type="radio" name="q6" value="none">遺言はない</label>
+      <label><input type="radio" name="q6" value="ok">ある（認識の違いはない）</label>
+      <label><input type="radio" name="q6" value="diff">ある（認識の違いがある・内容が分からない）</label>
+      <label><input type="radio" name="q6" value="unknown">分からない</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Q7. 家族が亡くなったことを知った日から、すでに3か月近く経っていますか</legend>
+      <p class="note">「財産も借金も受け取らない」判断の期限の確認です。</p>
+      <label><input type="radio" name="q7" value="lt3m">3か月未満</label>
+      <label><input type="radio" name="q7" value="near">3か月近く・過ぎたかもしれない</label>
+      <label><input type="radio" name="q7" value="unknown">分からない</label>
+    </fieldset>
+
+    <button type="button" id="run">診断結果を見る</button>
+    <p id="err" class="warn" role="alert"></p>
+  </form>
+
+  <section id="result" class="result" aria-live="polite"></section>
+
+  <footer>
+    <p>この診断は一般的な目安の整理であり、個別の法律・税金の判断を行うものではありません。最後の確認は、各窓口・税務署・専門家で行ってください。</p>
+    <p id="sheetLink"></p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+// 公開時に差し込むリンク（未設定の間は表示しない）
+var SHEET_URL = "";        // 整理シート（PDF）のURL
+var ARTICLE_URL = "";      // 入口記事のURL
+
+function val(name) {
+  var el = document.querySelector('input[name="' + name + '"]:checked');
+  return el ? el.value : null;
+}
+
+// 判定ロジック（diagnosis-spec.md どおり）
+// 戻り値: {expert:[理由...], debtUnknown:bool, tax:"low"|"high"|"unknown"}
+function diagnose(a) {
+  var expert = [];
+  if (a.q3 === "yes") expert.push("家族の中で意見が合わない、または連絡が取れない人がいる場合、交渉や調停の代理は弁護士の仕事です。早めに弁護士へ相談してください。");
+  if (a.q4 === "yes") expert.push("借金や保証がある可能性がある場合、「財産も借金も受け取らない」判断の期限は、亡くなったことを知った日から原則3か月以内です。弁護士・司法書士などへ早めに相談してください。");
+  if (a.q5 === "yes") expert.push("事業に使うもの・農地・貸している不動産・上場していない会社の株など、金額の出し方や手続きが複雑な財産がある場合、税理士・司法書士・行政書士など、財産の種類に応じた専門家へ相談してください。");
+  if (a.q6 === "diff") expert.push("遺言の内容について家族の中で認識の違いがある場合や、内容が分からない場合は、弁護士・司法書士などへ相談してください。");
+  if (a.q7 === "near") expert.push("「財産も借金も受け取らない」判断の期限（原則3か月以内）が近い、または過ぎたかもしれない場合は、期限の確認のため、すぐに専門家へ相談してください。");
+
+  var debtUnknown = (a.q4 === "unknown");
+
+  var tax;
+  if (a.q1 === "unknown" || a.q2 === "unknown") {
+    tax = "unknown";
+  } else {
+    var n = parseInt(a.q1, 10);                 // 5人以上は5として計算（範囲は6,000万円以上）
+    var threshold = 3000 + 600 * n;              // 税金がかからない範囲（万円）
+    var upper = { lt3000: 3000, "3000to5000": 5000, "5000to10000": 10000, gte10000: Infinity }[a.q2];
+    tax = (upper <= threshold) ? "low" : "high"; // 明らかに下回る場合のみ low
+  }
+  return { expert: expert, debtUnknown: debtUnknown, tax: tax };
+}
+
+function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function render(r) {
+  var html = "<h2>診断結果</h2>";
+
+  // 1) 専門家への相談案内を一番先に表示
+  if (r.expert.length) {
+    html += '<div class="card expert"><p><strong>専門家に相談した方がよい場合です。</strong></p>'
+      + "<p>あなたの回答には、専門家に相談した方がよい要素が含まれています。</p><ul>"
+      + r.expert.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("")
+      + "</ul><p>この診断は一般的な目安の整理であり、個別の判断を行うものではありません。"
+      + "期限のある手続きは早めに、弁護士・司法書士・税理士・行政書士など、内容に応じた専門家に相談してください。</p></div>";
+  }
+
+  // 2) 借金「分からない」は段階分け（調べる手順を先に）
+  if (r.debtUnknown) {
+    html += '<div class="card debt"><p><strong>借金や保証があるかどうか分からない場合</strong></p>'
+      + "<p>借金や保証があるかどうか分からない場合は、まず調べることから始めてください。</p>"
+      + "<p>郵便物（請求書・督促状など）、通帳の入出金、カードの明細に手がかりが出ることがあります。"
+      + "信用情報機関に開示請求すると、借入れの有無を確認できます。</p>"
+      + "<p>ただし、「財産も借金も受け取らない」判断の期限は、亡くなったことを知った日から原則3か月以内です。"
+      + "調べている間に期限が近づいたら、専門家への相談を優先してください。"
+      + "手がかりが見つかった場合や、調べても分からない場合も、専門家に相談した方が確実です。</p>"
+      + "<p>この診断は一般的な目安の整理であり、個別の判断を行うものではありません。</p></div>";
+  }
+
+  // 3) 相続税の申告が必要かどうかの目安
+  html += '<div class="card tax"><p><strong>相続税の申告が必要かどうかの目安</strong></p>';
+  if (r.tax === "low") {
+    html += "<p>入力いただいた見当では、財産の合計が税金がかからない範囲（3,000万円＋600万円×財産を受け取る人の数）を下回るため、"
+      + "相続税の申告が必要ない可能性が高い目安です。</p>"
+      + "<p>ただし、これはおおよその金額による目安です。財産の金額の出し方や特例の適用、財産の見落としによって結論が変わる場合があります。"
+      + "申告が必要かどうかを決めるものではありません。判断に迷う場合は、税務署や税理士に確認してください。</p>"
+      + "<p>相続税の申告が必要ない場合でも、年金を止める手続きや名義変更、不動産の名義変更などの手続きは必要です。"
+      + "整理シートで全体像を確認してください。</p>";
+  } else if (r.tax === "high") {
+    html += "<p>入力いただいた見当では、財産の合計が税金がかからない範囲（3,000万円＋600万円×財産を受け取る人の数）の前後、または上回るため、"
+      + "相続税の申告が必要になる可能性がある目安です。</p>"
+      + "<p>申告の期限は10か月以内です。財産の金額の出し方や特例の適用で税金の額が大きく変わる場合があるため、早めに税理士へ相談してください。"
+      + "この診断は目安の整理であり、税金の額の計算や、申告が必要かどうかの確定を行うものではありません。</p>";
+  } else {
+    html += "<p>財産を受け取る人の人数や、財産の合計の見当が分からない段階では、申告が必要かどうかの目安は出せません。</p>"
+      + "<p>まずは財産を受け取る人の確認（戸籍の取り寄せ）と、財産・借金の整理から進めてください。"
+      + "「財産も借金も受け取らない」判断の期限は原則3か月以内です。進め方に迷う場合は、専門家への相談も考えてください。</p>";
+  }
+  html += "<p>参考として、令和6年分で相続税がかかったのは、亡くなった方の10.4%でした"
+    + "（国税庁「令和6年分 相続税の申告事績の概要」）。各家庭の事情によって変わりますので、"
+    + "最後の確認は税務署・専門家で行ってください。</p></div>";
+
+  var box = document.getElementById("result");
+  box.innerHTML = html;
+  box.classList.add("show");
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("run").addEventListener("click", function () {
+  var a = { q1: val("q1"), q2: val("q2"), q3: val("q3"), q4: val("q4"),
+            q5: val("q5"), q6: val("q6"), q7: val("q7") };
+  var missing = Object.keys(a).filter(function (k) { return !a[k]; });
+  var err = document.getElementById("err");
+  if (missing.length) {
+    err.textContent = "未回答の質問があります（" + missing.map(function (k) { return k.toUpperCase(); }).join("、") + "）。すべて選んでください。";
+    return;
+  }
+  err.textContent = "";
+  render(diagnose(a)); // 入力は保存・送信しない
+});
+
+if (SHEET_URL) {
+  document.getElementById("sheetLink").innerHTML =
+    '印刷して使える整理シートはこちらです：<a href="' + SHEET_URL + '">整理シート（PDF）</a>';
+}
+</script>
+</body>
+</html>
